@@ -4,7 +4,7 @@ Open-source fonts that are **metric-compatible** with the fonts shipped in Micro
 
 **Open, metric-compatible alternatives to the Microsoft 365 cloud fonts** — Aptos (the new Office default), Grandview, Seaford, Skeena, Tenorite, Bierstadt, Avenir Next LT Pro, Abadi, Amasis MT Pro, Daytona, Posterama, Sagona, Walbaum, Univers, Trade Gothic Next, Neue Haas Grotesk Text Pro, Sabon Next LT, Arial Nova, Georgia Pro, Verdana Pro, Gill Sans Nova and Rockwell Nova — and to Windows and classic Office fonts such as Bahnschrift, Sitka, Candara, Constantia, Corbel, Trebuchet MS, Verdana, Tahoma, Garamond, Century Gothic, Book Antiqua, Palatino Linotype, Franklin Gothic, Gill Sans MT, Rockwell, the Lucida family, Consolas, Segoe UI, Calibri Light, Arial Black and the symbol fonts (Symbol, Wingdings 1–3, Webdings, Segoe UI Symbol). Open a .docx, .xlsx or .pptx that uses one of them in LibreOffice, on Linux or macOS, in a document converter or a server-side PDF renderer, and the text flows exactly as it does in Office.
 
-This is the same approach as Liberation (Arial/Times/Courier), Carlito (Calibri), Caladea (Cambria), extended to the rest of the Office font set.
+This is the same approach as Liberation (Arial/Times/Courier), Carlito (Calibri) and Caladea (Cambria), extended to the rest of the Office font set.
 
 Build and test automation was developed with the help of an AI coding assistant. All letter shapes come from the openly licensed base fonts listed below.
 
