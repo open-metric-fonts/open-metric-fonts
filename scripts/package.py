@@ -108,7 +108,20 @@ def write_face_files(path, out_dir, stem):
     full = TTFont(path)
     full.flavor = "woff2"
     full.save(os.path.join(out_dir, f"{stem}.woff2"))
-    cmap = set(TTFont(path)["cmap"].getBestCmap())
+    best = TTFont(path)["cmap"].getBestCmap()
+    if best is None:
+        # A symbol font (Symbol, Wingdings): only a Windows symbol cmap (3, 0), its pictures on
+        # U+F020-F0FF, which text also reaches as U+0020-00FF. It is small, so one file with
+        # both ranges, not split by alphabet.
+        codes = set()
+        for t in TTFont(path)["cmap"].tables:
+            if t.platformID == 3 and t.platEncID == 0:
+                codes |= set(t.cmap)
+        codes |= {c - 0xF000 for c in codes if 0xF000 <= c <= 0xF0FF}
+        fname = f"{stem}-symbol.woff2"
+        shutil.copy(os.path.join(out_dir, f"{stem}.woff2"), os.path.join(out_dir, fname))
+        return [("symbol", fname, format_ranges(codes))]
+    cmap = set(best)
     covered, out = set(), []
     pieces = [(name, parse_ranges(r)) for name, r in SUBSETS] + [("other", None)]
     for name, cps in pieces:

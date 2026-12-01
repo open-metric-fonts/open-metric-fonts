@@ -1,6 +1,9 @@
-Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts)
+Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)
+Copyright 2011 The Bitter Project Authors (https://github.com/solmatas/BitterPro)
+Copyright 2010, 2012 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 Copyright 2026 The Open Metric Fonts Authors
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

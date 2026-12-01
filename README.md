@@ -2,17 +2,17 @@
 
 Open-source fonts that are **metric-compatible** with the fonts shipped in Microsoft Office and Windows: every character has the same width and the line spacing is the same, so documents keep identical line breaks and page breaks. The letter shapes are **not** copies: each font is a modified version of an openly licensed font (SIL Open Font License), listed below.
 
-**Open, metric-compatible alternatives to the Microsoft 365 cloud fonts** — Aptos (the new Office default), Grandview, Seaford, Skeena, Tenorite, Bierstadt, Avenir Next LT Pro, Abadi, Amasis MT Pro, Daytona, Posterama, Sagona, Walbaum, Univers, Trade Gothic Next, Neue Haas Grotesk Text Pro, Sabon Next LT, Arial Nova, Georgia Pro, Verdana Pro, Gill Sans Nova and Rockwell Nova — and to Windows and classic Office fonts such as Bahnschrift, Sitka, Candara, Constantia, Corbel, Trebuchet MS, Verdana, Tahoma, Garamond, Century Gothic, Book Antiqua, Palatino Linotype, Franklin Gothic, Gill Sans MT, Rockwell and the Lucida family. Open a .docx, .xlsx or .pptx that uses one of them in LibreOffice, on Linux or macOS, in a document converter or a server-side PDF renderer, and the text flows exactly as it does in Office.
+**Open, metric-compatible alternatives to the Microsoft 365 cloud fonts** — Aptos (the new Office default), Grandview, Seaford, Skeena, Tenorite, Bierstadt, Avenir Next LT Pro, Abadi, Amasis MT Pro, Daytona, Posterama, Sagona, Walbaum, Univers, Trade Gothic Next, Neue Haas Grotesk Text Pro, Sabon Next LT, Arial Nova, Georgia Pro, Verdana Pro, Gill Sans Nova and Rockwell Nova — and to Windows and classic Office fonts such as Bahnschrift, Sitka, Candara, Constantia, Corbel, Trebuchet MS, Verdana, Tahoma, Garamond, Century Gothic, Book Antiqua, Palatino Linotype, Franklin Gothic, Gill Sans MT, Rockwell, the Lucida family, Consolas, Segoe UI, Calibri Light, Arial Black and the symbol fonts (Symbol, Wingdings 1–3, Webdings, Segoe UI Symbol). Open a .docx, .xlsx or .pptx that uses one of them in LibreOffice, on Linux or macOS, in a document converter or a server-side PDF renderer, and the text flows exactly as it does in Office.
 
-This is the same approach as Liberation (Arial/Times/Courier), Carlito (Calibri), Caladea (Cambria) and Selawik (Segoe UI), extended to the rest of the Office font set.
+This is the same approach as Liberation (Arial/Times/Courier), Carlito (Calibri) and Caladea (Cambria), extended to the rest of the Office font set.
 
 Build and test automation was developed with the help of an AI coding assistant. All letter shapes come from the openly licensed base fonts listed below.
 
 ## Fonts
 
-392 fonts in 81 families, all under the SIL Open Font License.
+417 fonts in 91 families, all under the SIL Open Font License.
 
-Arial, Times New Roman, Courier New, Calibri, Cambria, Georgia and Segoe UI already have open metric-compatible fonts (Liberation, Carlito, Caladea, Gelasio, Selawik), so they are not rebuilt here.
+Arial, Times New Roman, Courier New, Calibri, Cambria and Georgia already have open metric-compatible fonts (Liberation, Carlito, Caladea, Gelasio), so they are not rebuilt here. Selawik covers only part of Segoe UI (three of its weights, a few hundred characters), so Segoe UI is built here in full.
 
 <!-- mapping:start -->
 
@@ -49,23 +49,26 @@ Downloaded by Office on first use (Word, Excel, PowerPoint, Outlook, Office on t
 | Verdana Pro | Glade Pro | Noto Sans |
 | Walbaum | Weimar | Libre Bodoni |
 
-### Windows and classic Office fonts (55)
+### Windows and classic Office fonts (65)
 
 Installed with Windows or with desktop Office.
 
 | Microsoft font | Open replacement | Based on (OFL) |
 |---|---|---|
+| Arial Black | Aerie Black | Archivo |
 | Bahnschrift | Gleis | Sofia Sans, Sofia Sans Condensed, Sofia Sans Semi Condensed |
 | Baskerville Old Face | Easyhill | Libre Baskerville |
 | Bodoni MT | Parma | Libre Bodoni |
 | Book Antiqua | Vellum | Crimson Pro |
 | Bookman Old Style | Bindery | Lora |
+| Calibri Light | Vernier Light | Lato |
 | Californian FB | Bancroft | Crimson Pro |
 | Calisto MT | Ursa | Crimson Pro |
 | Candara | Taper | Commissioner |
 | Century | Almanac | Gelasio |
 | Century Gothic | Compass | Outfit |
 | Century Schoolbook | Hornbook | Gelasio |
+| Consolas | Balm Mono | Cascadia Mono, Inconsolata |
 | Constantia | Fidela | Source Serif 4 |
 | Corbel | Lintel | Source Sans 3 |
 | Franklin Gothic Book | Leyden Book | Libre Franklin |
@@ -102,14 +105,21 @@ Installed with Windows or with desktop Office.
 | Rockwell Extra Bold | Quarry Extra Bold | Bitter |
 | Segoe Print | Penmark | Kalam |
 | Segoe Script | Flourish | Caveat |
+| Segoe UI | Casement | Selawik |
+| Segoe UI Symbol | Casement Signs | Noto Sans Symbols 2 |
 | Sitka | Baranof | Source Serif 4 |
 | Sylfaen | Plinth | Noto Serif |
+| Symbol | Countersign | STIX Two Math |
 | Tahoma | Tamarack | Noto Sans |
 | Trebuchet MS | Mangonel | Noto Sans |
 | Tw Cen MT | Zenith | Jost |
 | Tw Cen MT Condensed | Zenith Condensed | Archivo |
 | Tw Cen MT Condensed Extra Bold | Zenith Condensed Extra Bold | Archivo |
 | Verdana | Glade | Noto Sans |
+| Webdings | Skein | Noto Sans Symbols 2 |
+| Wingdings | Shearwater | Noto Sans Symbols 2 |
+| Wingdings 2 | Shearwater 2 | Noto Sans Symbols 2 |
+| Wingdings 3 | Shearwater 3 | Noto Sans Symbols 2 |
 
 <!-- mapping:end -->
 
@@ -147,7 +157,7 @@ The same packages are served by jsDelivr and unpkg. Pin the version and use the 
 
 <!-- cdn:start -->
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@open-metric-fonts/overlook@1.1.0/index.css"
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@open-metric-fonts/overlook@1.2.0/index.css"
       integrity="sha384-zMuRPn7n8mS+NoL9nL0zWUAxfIi60g1hbH/W4cutlyc/+TJRJyF7nVYDy3m2J/b+" crossorigin="anonymous">
 ```
 <!-- cdn:end -->
@@ -160,7 +170,7 @@ Release zips are built by GitHub Actions from the tagged commit, with a signed b
 
 ```bash
 sha256sum -c SHA256SUMS.txt --ignore-missing
-gh attestation verify open-metric-fonts-1.1.0.zip --repo open-metric-fonts/open-metric-fonts
+gh attestation verify open-metric-fonts-1.2.0.zip --repo open-metric-fonts/open-metric-fonts
 ```
 
 npm packages are published with npm provenance, shown on each package's npm page.
