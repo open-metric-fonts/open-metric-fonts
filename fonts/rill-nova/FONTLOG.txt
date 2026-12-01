@@ -6,7 +6,7 @@ They contain no glyph outlines or other font data files from those fonts.
 
 They are modified versions of these SIL Open Font License fonts:
 
-- Archivo: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+- Source Sans 3: Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
 - Noto Sans: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 - NotoSansArmenian: Copyright 2022 The Noto Project Authors (https://github.com/notofonts)
 - NotoSansArabic: Copyright 2022 The Noto Project Authors (https://github.com/notofonts)
@@ -15,6 +15,7 @@ They are modified versions of these SIL Open Font License fonts:
 - NotoSansTamil: Copyright 2022 The Noto Project Authors (https://github.com/notofonts)
 - NotoSansThai: Copyright 2022 The Noto Project Authors (https://github.com/notofonts)
 - NotoSansKhmer: Copyright 2022 The Noto Project Authors (https://github.com/notofonts)
+- Archivo: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
 
-Styles: 6. Version 1.100.
+Styles: 12. Version 1.200.
 Reserved Font Names of the base fonts are not used in these fonts' names.
