@@ -10,13 +10,13 @@ Build and test automation was developed with the help of an AI coding assistant.
 
 ## Fonts
 
-417 fonts in 91 families, all under the SIL Open Font License.
+449 fonts in 92 families, all under the SIL Open Font License.
 
 Arial, Times New Roman, Courier New, Calibri, Cambria and Georgia already have open metric-compatible fonts (Liberation, Carlito, Caladea, Gelasio), so they are not rebuilt here. Selawik covers only part of Segoe UI (three of its weights, a few hundred characters), so Segoe UI is built here in full.
 
 <!-- mapping:start -->
 
-### Microsoft 365 cloud fonts (26)
+### Microsoft 365 cloud fonts (30)
 
 Downloaded by Office on first use (Word, Excel, PowerPoint, Outlook, Office on the web).
 
@@ -37,6 +37,10 @@ Downloaded by Office on first use (Word, Excel, PowerPoint, Outlook, Office on t
 | Grandview | Overlook | Sofia Sans |
 | Neue Haas Grotesk Text Pro | Rhine | Inter |
 | Posterama | Marquee | Jost |
+| Rockwell | Quarry | Bitter |
+| Rockwell Condensed | Quarry Condensed | Bitter |
+| Rockwell Extra Bold | Quarry Extra Bold | Bitter |
+| Rockwell Light | Quarry Light | Bitter |
 | Rockwell Nova | Quarry Nova | Bitter |
 | Sabon Next LT | Tympan | EB Garamond |
 | Sagona | Calvi | Source Serif 4 |
@@ -47,9 +51,9 @@ Downloaded by Office on first use (Word, Excel, PowerPoint, Outlook, Office on t
 | Trade Gothic Next | Wharf | Archivo |
 | Univers | Orbis | Archivo |
 | Verdana Pro | Glade Pro | Noto Sans |
-| Walbaum | Weimar | Libre Bodoni |
+| Walbaum | Weimar | Abril Fatface, Libre Bodoni, Playfair |
 
-### Windows and classic Office fonts (65)
+### Windows and classic Office fonts (62)
 
 Installed with Windows or with desktop Office.
 
@@ -100,9 +104,6 @@ Installed with Windows or with desktop Office.
 | Palatino Linotype | Loggia | Crimson Pro |
 | Perpetua | Ditchling | Cormorant |
 | Perpetua Titling MT | Ditchling Titling MT | Cormorant |
-| Rockwell | Quarry | Bitter |
-| Rockwell Condensed | Quarry Condensed | Bitter |
-| Rockwell Extra Bold | Quarry Extra Bold | Bitter |
 | Segoe Print | Penmark | Kalam |
 | Segoe Script | Flourish | Caveat |
 | Segoe UI | Casement | Selawik |
@@ -137,6 +138,7 @@ For websites and web apps there is also `open-metric-fonts-web-<version>.zip`: e
 ### Installing
 
 - **Windows/macOS:** install the `.ttf` files from `ttf/` (or `fonts/<family>/` in this repository). Use them directly, or map the Microsoft names to them in apps that support font replacement (LibreOffice, below).
+- **Ubuntu:** `sudo add-apt-repository ppa:openmetricfont/open-metric-fonts`, then `sudo apt install fonts-open-metric` (every family, with the fontconfig aliases set up), or `fonts-open-metric-<family>` for one family.
 - **Linux (fontconfig):** copy the `.ttf` files to `~/.local/share/fonts/` and the family's `fontconfig/*.conf` to `~/.config/fontconfig/conf.d/`, then run `fc-cache -f`. Documents that ask for the Microsoft font get ours.
 - **LibreOffice:** also add the family's `libreoffice/*-replacements.xcu` entries to the LibreOffice user profile (`registrymodifications.xcu`). This makes LibreOffice use our font exactly as if the document named it, including its choice of fallback font.
 
@@ -157,7 +159,7 @@ The same packages are served by jsDelivr and unpkg. Pin the version and use the 
 
 <!-- cdn:start -->
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@open-metric-fonts/overlook@1.2.0/index.css"
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@open-metric-fonts/overlook@1.3.0/index.css"
       integrity="sha384-zMuRPn7n8mS+NoL9nL0zWUAxfIi60g1hbH/W4cutlyc/+TJRJyF7nVYDy3m2J/b+" crossorigin="anonymous">
 ```
 <!-- cdn:end -->
@@ -170,7 +172,7 @@ Release zips are built by GitHub Actions from the tagged commit, with a signed b
 
 ```bash
 sha256sum -c SHA256SUMS.txt --ignore-missing
-gh attestation verify open-metric-fonts-1.2.0.zip --repo open-metric-fonts/open-metric-fonts
+gh attestation verify open-metric-fonts-1.3.0.zip --repo open-metric-fonts/open-metric-fonts
 ```
 
 npm packages are published with npm provenance, shown on each package's npm page.
