@@ -1,6 +1,7 @@
 # Release: on a version tag (v1.0.0), package the committed fonts/, attest the
-# zips, create a DRAFT GitHub release, and publish the npm packages with
-# provenance. Fonts are not rebuilt here; the release is exactly what is in
+# zips, create a draft GitHub release with the committed notes
+# (docs/releases/<version>.md), publish the npm packages with provenance, and
+# then publish the GitHub release as the latest. Fonts are not rebuilt here; the release is exactly what is in
 # fonts/ at the tagged commit.
 #
 # Setup (once): npm organization "open-metric-fonts"; on every package a trusted
@@ -40,6 +41,9 @@ jobs:
       - name: Package
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
+          if [ ! -s "docs/releases/$VERSION.md" ]; then
+            echo "::error::docs/releases/$VERSION.md (the release notes) is missing"; exit 1
+          fi
           python scripts/package.py "$VERSION"
           # The SRI hashes published in docs/web.md must match what is released.
           git diff --exit-code -- docs/web.md README.md
@@ -53,7 +57,7 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" --draft --verify-tag \
             --title "open-metric-fonts $GITHUB_REF_NAME" \
-            --notes "Fonts, web fonts and checksums for $GITHUB_REF_NAME. Verify a download with \`sha256sum -c SHA256SUMS.txt\` and \`gh attestation verify <zip> --repo $GITHUB_REPOSITORY\`." \
+            --notes-file "docs/releases/${GITHUB_REF_NAME#v}.md" \
             dist/zips/*.zip dist/SHA256SUMS.txt dist/SRI.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -109,3 +113,15 @@ jobs:
             done
             sleep 30
           done
+
+  release:
+    # The GitHub release stays a draft until every npm package is published.
+    needs: npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # publish the draft release
+    steps:
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --latest

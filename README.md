@@ -1,8 +1,8 @@
 # open-metric-fonts
 
-Open-source fonts that are **metric-compatible** with the fonts shipped in Microsoft Office and Windows: every character has the same width and the line spacing is the same, so documents keep identical line breaks and page breaks. The letter shapes are **not** copies: each font is a modified version of an openly licensed font (SIL Open Font License), listed below.
+Open-source fonts that are **metric-compatible** with the fonts shipped in Microsoft Office and Windows: every character has the same width and the line spacing is the same, so documents keep identical line breaks and page breaks. The letter shapes are **not** copies: each font is a modified version of an openly licensed font, listed below (all under the SIL Open Font License, except OCR-B, which is public domain).
 
-**Open, metric-compatible alternatives to the Microsoft 365 cloud fonts** — Aptos (the new Office default), Grandview, Seaford, Skeena, Tenorite, Bierstadt, Avenir Next LT Pro, Abadi, Amasis MT Pro, Daytona, Posterama, Sagona, Walbaum, Univers, Trade Gothic Next, Neue Haas Grotesk Text Pro, Sabon Next LT, Arial Nova, Georgia Pro, Verdana Pro, Gill Sans Nova and Rockwell Nova — and to Windows and classic Office fonts such as Bahnschrift, Sitka, Candara, Constantia, Corbel, Trebuchet MS, Verdana, Tahoma, Garamond, Century Gothic, Book Antiqua, Palatino Linotype, Franklin Gothic, Gill Sans MT, Rockwell, the Lucida family, Consolas, Segoe UI, Calibri Light, Arial Black and the symbol fonts (Symbol, Wingdings 1–3, Webdings, Segoe UI Symbol). Open a .docx, .xlsx or .pptx that uses one of them in LibreOffice, on Linux or macOS, in a document converter or a server-side PDF renderer, and the text flows exactly as it does in Office.
+**Open, metric-compatible alternatives to the Microsoft 365 cloud fonts** — Aptos (the new Office default), Grandview, Seaford, Skeena, Tenorite, Bierstadt, Avenir Next LT Pro, Abadi, Amasis MT Pro, Daytona, Posterama, Sagona, Walbaum, Univers, Trade Gothic Next, Neue Haas Grotesk Text Pro, Sabon Next LT, Arial Nova, Georgia Pro, Verdana Pro, Gill Sans Nova, Rockwell Nova, Comic Sans MS, Biome, Congenial, Quire Sans, Speak Pro, Kigelia, Cavolini, Tisa Offc Serif Pro, Bell MT, News Gothic MT and the Korean fonts Batang and BatangChe — and to Windows and classic Office fonts such as Bahnschrift, Sitka, Candara, Constantia, Corbel, Trebuchet MS, Verdana, Tahoma, Garamond, Century Gothic, Book Antiqua, Palatino Linotype, Franklin Gothic, Gill Sans MT, Rockwell, the Lucida family, Consolas, Segoe UI, Calibri Light, Arial Black and the symbol fonts (Symbol, Wingdings 1–3, Webdings, Segoe UI Symbol). Open a .docx, .xlsx or .pptx that uses one of them in LibreOffice, on Linux or macOS, in a document converter or a server-side PDF renderer, and the text flows exactly as it does in Office.
 
 This is the same approach as Liberation (Arial/Times/Courier), Carlito (Calibri) and Caladea (Cambria), extended to the rest of the Office font set.
 
@@ -10,13 +10,13 @@ Build and test automation was developed with the help of an AI coding assistant.
 
 ## Fonts
 
-449 fonts in 92 families, all under the SIL Open Font License.
+520 fonts in 113 families, all under the SIL Open Font License.
 
 Arial, Times New Roman, Courier New, Calibri, Cambria and Georgia already have open metric-compatible fonts (Liberation, Carlito, Caladea, Gelasio), so they are not rebuilt here. Selawik covers only part of Segoe UI (three of its weights, a few hundred characters), so Segoe UI is built here in full.
 
 <!-- mapping:start -->
 
-### Microsoft 365 cloud fonts (30)
+### Microsoft 365 cloud fonts (51)
 
 Downloaded by Office on first use (Word, Excel, PowerPoint, Outlook, Office on the web).
 
@@ -29,14 +29,32 @@ Downloaded by Office on first use (Word, Excel, PowerPoint, Outlook, Office on t
 | Aptos Narrow | Morrow Sans Narrow | Open Sans |
 | Aptos Serif | Morrow Serif | Noto Serif |
 | Arial Nova | Aerie Nova | Archivo, Inter |
+| Arial Rounded MT Bold | Pebble Bold | Nunito |
 | Avenir Next LT Pro | Onward | Outfit |
+| Batang | Celadon | Noto Serif KR |
+| BatangChe | Celadon Mono | Noto Serif KR |
+| Bell MT | Carillon | Crimson Pro |
 | Bierstadt | Sawtooth | Inter |
+| Biome | Terrarium | Lexend |
+| Cavolini | Sprout | Comic Neue |
+| Comic Sans MS | Sidekick | Comic Relief |
+| Congenial | Cordial | Nunito |
 | Daytona | Pitlane | Saira |
 | Georgia Pro | Peachtree | Gelasio |
 | Gill Sans Nova | Rill Nova | Archivo, Source Sans 3 |
+| Goudy Type | Oakwood Type | Sorts Mill Goudy |
 | Grandview | Overlook | Sofia Sans |
+| Grotesque | Gargoyle | Libre Franklin |
+| Grotesque Light | Gargoyle Light | Libre Franklin |
+| High Tower Text | Belfry | Alegreya |
+| Jumble | Hodgepodge | Grandstander |
+| Kigelia | Baobab | Alegreya Sans |
+| MS Reference Sans Serif | Glade Reference | Noto Sans |
 | Neue Haas Grotesk Text Pro | Rhine | Inter |
+| News Gothic MT | Broadsheet | Libre Franklin |
+| OCRB | Scanline | OCR-B |
 | Posterama | Marquee | Jost |
+| Quire Sans | Octavo | Source Sans 3 |
 | Rockwell | Quarry | Bitter |
 | Rockwell Condensed | Quarry Condensed | Bitter |
 | Rockwell Extra Bold | Quarry Extra Bold | Bitter |
@@ -47,8 +65,11 @@ Downloaded by Office on first use (Word, Excel, PowerPoint, Outlook, Office on t
 | Seaford | Tidewater | Mulish |
 | Skeena | Stikine | Commissioner |
 | Skeena Display | Stikine Display | Commissioner |
+| Speak Pro | Parley | Source Sans 3 |
 | Tenorite | Cuprite | Figtree |
+| Tisa Offc Serif Pro | Yew Serif | Source Serif 4 |
 | Trade Gothic Next | Wharf | Archivo |
+| Trade Gothic Next Rounded | Wharf Rounded | Nunito |
 | Univers | Orbis | Archivo |
 | Verdana Pro | Glade Pro | Noto Sans |
 | Walbaum | Weimar | Abril Fatface, Libre Bodoni, Playfair |
@@ -138,8 +159,9 @@ For websites and web apps there is also `open-metric-fonts-web-<version>.zip`: e
 ### Installing
 
 - **Windows/macOS:** install the `.ttf` files from `ttf/` (or `fonts/<family>/` in this repository). Use them directly, or map the Microsoft names to them in apps that support font replacement (LibreOffice, below).
-- **Ubuntu:** `sudo add-apt-repository ppa:openmetricfont/open-metric-fonts`, then `sudo apt install fonts-open-metric` (every family, with the fontconfig aliases set up), or `fonts-open-metric-<family>` for one family.
-- **Linux (fontconfig):** copy the `.ttf` files to `~/.local/share/fonts/` and the family's `fontconfig/*.conf` to `~/.config/fontconfig/conf.d/`, then run `fc-cache -f`. Documents that ask for the Microsoft font get ours.
+- **Ubuntu 24.04:** `sudo add-apt-repository ppa:openmetricfont/open-metric-fonts`, then `sudo apt install fonts-open-metric` (every family, with the fontconfig aliases set up), or `fonts-open-metric-<family>` for one family.
+- **Debian:** a package is waiting for review ([ITP #1156943](https://bugs.debian.org/1156943)) and is not in Debian yet; until then, use the next step.
+- **Other Linux (fontconfig):** copy the `.ttf` files to `~/.local/share/fonts/` and the family's `fontconfig/*.conf` to `~/.config/fontconfig/conf.d/`, then run `fc-cache -f`. Documents that ask for the Microsoft font get ours.
 - **LibreOffice:** also add the family's `libreoffice/*-replacements.xcu` entries to the LibreOffice user profile (`registrymodifications.xcu`). This makes LibreOffice use our font exactly as if the document named it, including its choice of fallback font.
 
 ### On the web (npm and CDN)
@@ -159,7 +181,7 @@ The same packages are served by jsDelivr and unpkg. Pin the version and use the 
 
 <!-- cdn:start -->
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@open-metric-fonts/overlook@1.3.0/index.css"
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@open-metric-fonts/overlook@1.4.0/index.css"
       integrity="sha384-zMuRPn7n8mS+NoL9nL0zWUAxfIi60g1hbH/W4cutlyc/+TJRJyF7nVYDy3m2J/b+" crossorigin="anonymous">
 ```
 <!-- cdn:end -->
@@ -172,7 +194,7 @@ Release zips are built by GitHub Actions from the tagged commit, with a signed b
 
 ```bash
 sha256sum -c SHA256SUMS.txt --ignore-missing
-gh attestation verify open-metric-fonts-1.3.0.zip --repo open-metric-fonts/open-metric-fonts
+gh attestation verify open-metric-fonts-1.4.0.zip --repo open-metric-fonts/open-metric-fonts
 ```
 
 npm packages are published with npm provenance, shown on each package's npm page.
