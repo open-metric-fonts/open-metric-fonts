@@ -6,7 +6,8 @@ For every folder fonts/<package>/ this writes
       package.json, README.md, LICENSE (OFL), FONTLOG.txt
       files/<face>.woff2       one WOFF2 per style
       files/<face>-<alphabet>.woff2   the same style split by alphabet (latin,
-                               latin-ext, greek, cyrillic, ...), with unicode-range
+                               latin-ext, greek, cyrillic, ...; Korean in about 130
+                               slices, files/<face>-ko-<n>.woff2), with unicode-range
       index.css                @font-face rules for every style in the package
                                (split files: browsers fetch only what a page uses)
       full.css                 the same, one complete file per style
@@ -45,7 +46,7 @@ from xml.etree import ElementTree
 from fontTools.ttLib import TTFont
 
 def _root():
-    """The repository root: the nearest parent folder with fonts/ and the OFL licence."""
+    """The repository root: the nearest parent folder with fonts/ and the OFL license."""
     d = os.path.dirname(os.path.abspath(__file__))
     while not (os.path.isdir(os.path.join(d, "fonts")) and
                any(os.path.isfile(os.path.join(d, n)) for n in ("LICENSE", "OFL.txt"))):
@@ -102,6 +103,36 @@ def format_ranges(cps):
     return ", ".join(out)
 
 
+# Fonts with many characters outside the alphabets above (Korean, later Chinese and Japanese)
+# are sliced further, so a page downloads only the slices holding its characters. Korean uses
+# the Google Fonts slicing strategy (slices/korean.txt), grouped by how often characters are used, about 100
+# per slice. Characters in no slice are grouped by code point into slices of LEFTOVER_SLICE.
+SLICE_ABOVE = 2000
+LEFTOVER_SLICE = 300
+SLICES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "slices")
+
+
+def load_slices(name):
+    with open(os.path.join(SLICES_DIR, f"{name}.txt"), encoding="utf-8") as fh:
+        return [parse_ranges(l) for l in fh if l.strip() and not l.startswith("#")]
+
+
+def slice_pieces(cps):
+    """Split a large set of code points into [(name, set)]: every code point in exactly one."""
+    rest, out = set(cps), []
+    if any(0xAC00 <= c <= 0xD7A3 for c in rest):
+        for i, sl in enumerate(load_slices("korean")):
+            part = rest & sl
+            if part:
+                out.append((f"ko-{i}", part))
+                rest -= part
+    left = sorted(rest)
+    for i in range(0, len(left), LEFTOVER_SLICE):
+        out.append((f"other-{i // LEFTOVER_SLICE}", set(left[i:i + LEFTOVER_SLICE])))
+    assert sorted(c for _, p in out for c in p) == sorted(cps)
+    return out
+
+
 def write_face_files(path, out_dir, stem):
     """Full WOFF2 plus one WOFF2 per alphabet subset -> [(subset, file, unicode-range)]."""
     from fontTools import subset
@@ -123,11 +154,15 @@ def write_face_files(path, out_dir, stem):
         return [("symbol", fname, format_ranges(codes))]
     cmap = set(best)
     covered, out = set(), []
-    pieces = [(name, parse_ranges(r)) for name, r in SUBSETS] + [("other", None)]
-    for name, cps in pieces:
-        want = (cmap - covered) if cps is None else (cmap & cps)
-        if cps is not None:
-            covered |= cps
+    for name, r in SUBSETS:
+        covered |= parse_ranges(r)
+    rest = cmap - covered
+    pieces = [(name, cmap & parse_ranges(r), r) for name, r in SUBSETS]
+    if len(rest) > SLICE_ABOVE:
+        pieces += [(name, cps, format_ranges(cps)) for name, cps in slice_pieces(rest)]
+    else:
+        pieces.append(("other", rest, format_ranges(rest)))
+    for name, want, rng in pieces:
         if not want:
             continue
         opts = subset.Options()
@@ -146,7 +181,6 @@ def write_face_files(path, out_dir, stem):
         sub.subset(font)
         fname = f"{stem}-{name}.woff2"
         subset.save_font(font, os.path.join(out_dir, fname), opts)
-        rng = format_ranges(want) if cps is None else dict(SUBSETS)[name]
         out.append((name, fname, rng))
     return out
 
@@ -332,7 +366,7 @@ import "{SCOPE}/{pkg}/full.css";             // or one complete file per style
 body {{ font-family: "{first}", sans-serif; }}
 ```
 
-Each style is split by alphabet (Latin, Latin Extended, Greek, Cyrillic, Vietnamese, …) with `unicode-range`, so a browser downloads only the parts a page uses. `full.css` uses one complete file per style instead.
+Each style is split by alphabet (Latin, Latin Extended, Greek, Cyrillic, Vietnamese, …) with `unicode-range`, so a browser downloads only the parts a page uses. Korean is split further into about 130 small files (the Google Fonts slices), so a page with a few Korean sentences downloads a few hundred KB instead of the whole font. `full.css` uses one complete file per style instead.
 
 ## CDN (pinned version, with Subresource Integrity)
 
@@ -495,7 +529,7 @@ npm install {SCOPE}/overlook
 ```
 
 - `index.css`: every style in the package. `<family>.css`: one family. `<family>-<weight>[-italic].css`: one style.
-- Each style is split by alphabet with `unicode-range`, so browsers download only what a page uses (an English page needs only the Latin file). `full.css` uses one complete file per style instead.
+- Each style is split by alphabet with `unicode-range`, so browsers download only what a page uses (an English page needs only the Latin file; Korean is split into about 130 small files, so a Korean sentence needs a few of them). `full.css` uses one complete file per style instead.
 
 ## Self-hosting every family
 
